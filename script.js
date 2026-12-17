@@ -14,6 +14,7 @@ document.querySelectorAll('img[data-photo]').forEach(img => {
   if(!canDisplay(img,name)) { if(img.closest('.gallery-item')) img.closest('.gallery-item').hidden=true; return; }
   img.addEventListener('load',()=>{img.hidden=false;img.parentElement.classList.add('has-photo');});
   img.addEventListener('error',()=>{img.hidden=true;img.parentElement.classList.remove('has-photo'); if(img.closest('.gallery-item')) img.closest('.gallery-item').hidden=true;});
+  img.loading='eager';
   img.src='images/'+name;
 });
 document.querySelectorAll('[data-hero-photo]').forEach(hero=>{
